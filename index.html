@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Computer Systems Engineering</title>
+  <meta name="description" content="Computer Systems Engineering student at the University of Georgia: embedded, hardware and software projects.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="tabs" aria-label="Sections">
+    <a class="brand" href="#top">~/<span data-name-slug>portfolio</span></a>
+    <div class="links">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <header class="hero">
+      <p class="prompt">$ whoami</p>
+      <h1 data-name>Your Name</h1>
+      <p class="typed"><span id="typed">embedded systems · hardware · software</span><span class="cursor" aria-hidden="true">█</span></p>
+      <p class="lead">Computer Systems Engineering student at the University of Georgia, graduating May 2027. I build across circuits, firmware and software.</p>
+      <div class="actions">
+        <a class="btn solid" href="#projects">view projects</a>
+        <a class="btn" id="resume-btn" href="resume.pdf" download hidden>download resume.pdf</a>
+      </div>
+    </header>
+
+    <section id="about">
+      <h2><span>$</span> cat about.txt</h2>
+      <div class="about">
+        <figure class="photo">
+          <img id="photo" src="photo.jpg" alt="Portrait photo">
+          <figcaption id="photo-missing" hidden>add photo.jpg</figcaption>
+        </figure>
+        <div>
+          <p>I'm studying Computer Systems Engineering at the University of Georgia in Athens. My projects run from strain gauge sensing and PCB design to an autonomous robot, API-driven apps and translating legacy Fortran with the help of an LLM.</p>
+          <p>Outside class I work at Einstein Bros. Bagels, served two years as president of my fraternity chapter and volunteer with the National Marrow Donor Program.</p>
+          <dl class="facts">
+            <dt>degree</dt><dd>B.S. Computer Systems Engineering</dd>
+            <dt>graduation</dt><dd>May 2027 (expected)</dd>
+            <dt data-gpa-row hidden>gpa</dt><dd data-gpa-row id="gpa" hidden></dd>
+            <dt>coursework</dt><dd>Software Development, Electronics, Design 2920, Design of Digital Systems, Systems Programming, Network Systems Engineering, Sensors and Transducers, Computer Networks, Embedded Systems</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2><span>$</span> ls projects/</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button data-filter="all" aria-pressed="true">all</button>
+        <button data-filter="hardware" aria-pressed="false">hardware</button>
+        <button data-filter="embedded" aria-pressed="false">embedded</button>
+        <button data-filter="software" aria-pressed="false">software</button>
+        <button data-filter="design" aria-pressed="false">design</button>
+      </div>
+
+      <article class="project" data-tags="software">
+        <header>
+          <h3>AI Legacy Code Modernization</h3>
+          <p class="meta">Team of 3 · Sep 2026 – Apr 2027 · <b>in progress</b></p>
+        </header>
+        <p>A client pipeline that translates legacy Fortran routine by routine with an LLM, then checks that the new code behaves like the old.</p>
+        <ol class="flow" aria-label="Pipeline steps">
+          <li>Fortran source</li><li>fparser2 parsing</li><li>LLM translation</li><li>compile and run both</li><li>tolerance check</li>
+        </ol>
+        <details>
+          <summary>details</summary>
+          <ul>
+            <li>Designing the parsing stage so the LLM translates each routine with full context.</li>
+            <li>Building automated validation that runs identical inputs through the Fortran and translated code and compares outputs within a numerical tolerance.</li>
+          </ul>
+        </details>
+        <p class="tags">Fortran · fparser2 · LLM · validation</p>
+      </article>
+
+      <article class="project" data-tags="hardware embedded">
+        <header>
+          <h3>Balance Asymmetry Detection System</h3>
+          <p class="meta">Sensors and Transducers · Feb – Apr 2026</p>
+        </header>
+        <p>An instrumented force platform that detects side-to-side weight imbalance during squats, built to study my own leg length discrepancy.</p>
+        <ol class="flow" aria-label="Signal path">
+          <li>BF120-3AA strain gauges</li><li>half-bridge</li><li>Pico 2W processing</li><li>normalized load %</li>
+        </ol>
+        <details>
+          <summary>details</summary>
+          <ul>
+            <li>Wrote Python firmware with a multi-stage signal processing pipeline.</li>
+            <li>Designed a PCB in Fusion Electronics with dual-stage power regulation to minimize ADC noise.</li>
+            <li>Produced the 2D layout, 3D model and a 3D-printed enclosure.</li>
+          </ul>
+        </details>
+        <p class="tags">Python · Raspberry Pi Pico 2W · PCB design · 3D printing</p>
+      </article>
+
+      <article class="project" data-tags="hardware embedded software">
+        <header>
+          <h3>Audio Car</h3>
+          <p class="meta">Design Methodology · Team of 5 · Jan – May 2025</p>
+        </header>
+        <p>An autonomous Raspberry Pi 4 robot that locates C8 and C6 sound sources and drives to them in sequence.</p>
+        <ol class="flow" aria-label="Control path">
+          <li>C8 / C6 tone</li><li>analog signal chain</li><li>LM339 flash ADC</li><li>10-position scan</li><li>PID motor control</li>
+        </ol>
+        <details>
+          <summary>details</summary>
+          <ul>
+            <li>Found noise spikes from the Pi (~1.3 Hz, 10–20 ms) on an oscilloscope that broke the original sound-finding logic.</li>
+            <li>Helped redesign it in Python as a 10-position scan with neighbor-weighted peak detection to reject false positives.</li>
+            <li>Built the analog chain with a ±12 V virtual ground supply and 2-bit flash ADCs using LM339s; verified with Bode plots.</li>
+            <li>Implemented encoder-feedback PID control to correct uneven motor strength.</li>
+          </ul>
+        </details>
+        <p class="tags">Python · Raspberry Pi 4 · analog circuits · PID</p>
+      </article>
+
+      <article class="project" data-tags="software">
+        <header>
+          <h3>Pokémon API Comparison App</h3>
+          <p class="meta">Apr – May 2024</p>
+        </header>
+        <p>A JavaFX app that combines two Pokémon JSON APIs to show how moves differ between the cards and the games.</p>
+        <ol class="flow" aria-label="Data flow">
+          <li>primary API</li><li>build second request</li><li>secondary API</li><li>side-by-side view</li>
+        </ol>
+        <details>
+          <summary>details</summary>
+          <ul>
+            <li>Data from the first API dynamically shapes the requests to the second.</li>
+            <li>Compares gameplay mechanics and descriptions in a simple interface.</li>
+          </ul>
+        </details>
+        <p class="tags">Java · JavaFX · JSON · REST APIs</p>
+      </article>
+
+      <article class="project" data-tags="design">
+        <header>
+          <h3>Custom Bike Stem</h3>
+          <p class="meta">User Focused Design · Oct 2021 – Apr 2023</p>
+        </header>
+        <p>Functional bike stem prototypes designed and manufactured around a specific user's needs.</p>
+        <ol class="flow" aria-label="Design process">
+          <li>design research</li><li>Fusion 360 model</li><li>manufacture</li><li>user feedback</li><li>iterate</li>
+        </ol>
+        <details>
+          <summary>details</summary>
+          <ul>
+            <li>Applied design for manufacturing across multiple prototypes.</li>
+            <li>Gathered feedback from the intended user on each iteration.</li>
+          </ul>
+        </details>
+        <p class="tags">Fusion 360 · DFM · prototyping</p>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2><span>$</span> git log --experience</h2>
+      <ol class="log">
+        <li>
+          <h3>Cashier / Barista / Line Cook</h3>
+          <p class="meta">Einstein Bros. Bagels · Athens, GA · Sep 2025 – present</p>
+          <ul>
+            <li>Balance food production and customer service, preparing and coordinating dozens of orders during rushes.</li>
+            <li>Helped redesign kitchen display terminology with management, resulting in fewer errors on line orders.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>President</h3>
+          <p class="meta">Lambda Phi Epsilon International Fraternity · May 2024 – May 2026</p>
+          <ul>
+            <li>Led the executive board and a team of more than 15 members, including weekly chapter meetings.</li>
+            <li>Worked with alumni and administrative boards to resolve over $2,500 of past chapter debt and meet all compliance requirements.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Volunteer</h3>
+          <p class="meta">National Marrow Donor Program · Oct 2024 – present</p>
+          <ul>
+            <li>Organize campus donor registry events with the local branch and teach students about blood stem cell donation.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills">
+      <h2><span>$</span> which skills</h2>
+      <div class="skills">
+        <div>
+          <h3>programming</h3>
+          <ul><li>Python</li><li>C</li><li>Java (JavaFX)</li><li>ARM Assembly</li><li>Fortran</li><li>HTML</li><li>Data Structures</li><li>OOP</li><li>Unix</li></ul>
+        </div>
+        <div>
+          <h3>hardware</h3>
+          <ul><li>Verilog</li><li>Microcontrollers</li><li>PCB Design</li><li>Circuit Design</li><li>Logic Design</li><li>Sensors</li></ul>
+        </div>
+        <div>
+          <h3>tools</h3>
+          <ul><li>MATLAB</li><li>Multisim</li><li>Fusion 360</li><li>Git</li><li>Canva</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2><span>$</span> ./contact.sh</h2>
+      <p>Want to talk about a role or a project? Reach me here.</p>
+      <div class="actions" id="contact-links">
+        <a class="btn" data-contact="email" hidden>email</a>
+        <a class="btn" data-contact="linkedin" target="_blank" rel="noopener" hidden>linkedin</a>
+        <a class="btn" data-contact="github" target="_blank" rel="noopener" hidden>github</a>
+      </div>
+      <p class="meta" id="contact-empty">Add your links at the top of script.js.</p>
+    </section>
+
+  </main>
+
+  <footer>© <span id="year"></span> <span data-name>Your Name</span></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
