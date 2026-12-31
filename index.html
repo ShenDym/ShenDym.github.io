@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio | Computer Systems Engineering</title>
   <meta name="description" content="Computer Systems Engineering student at the University of Georgia: embedded, hardware and software projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,29 +14,28 @@
   <nav class="tabs" aria-label="Sections">
     <a class="brand" href="#top">~/<span data-name-slug>portfolio</span></a>
     <div class="links">
-      <a href="#about">about</a>
-      <a href="#projects">projects</a>
-      <a href="#experience">experience</a>
-      <a href="#skills">skills</a>
-      <a href="#contact">contact</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
   <main id="top">
 
     <header class="hero">
-      <p class="prompt">$ whoami</p>
-      <h1 data-name>Your Name</h1>
+      <h1><span class="sr" data-name>Your Name</span><span id="ascii" aria-hidden="true"></span></h1>
       <p class="typed"><span id="typed">embedded systems · hardware · software</span><span class="cursor" aria-hidden="true">█</span></p>
-      <p class="lead">Computer Systems Engineering student at the University of Georgia, graduating May 2027. I build across circuits, firmware and software.</p>
+      <p class="lead">Computer Systems Engineering, University of Georgia · Class of May 2027</p>
       <div class="actions">
-        <a class="btn solid" href="#projects">view projects</a>
-        <a class="btn" id="resume-btn" href="resume.pdf" download hidden>download resume.pdf</a>
+        <a class="btn solid" href="#projects">View projects</a>
+        <a class="btn" id="resume-btn" href="resume.pdf" download hidden>Download resume</a>
       </div>
     </header>
 
     <section id="about">
-      <h2><span>$</span> cat about.txt</h2>
+      <h2>About</h2>
       <div class="about">
         <figure class="photo">
           <img id="photo" src="photo.jpg" alt="Portrait photo">
@@ -54,7 +55,7 @@
     </section>
 
     <section id="projects">
-      <h2><span>$</span> ls projects/</h2>
+      <h2>Projects</h2>
       <div class="filters" role="group" aria-label="Filter projects">
         <button data-filter="all" aria-pressed="true">all</button>
         <button data-filter="hardware" aria-pressed="false">hardware</button>
@@ -63,6 +64,7 @@
         <button data-filter="design" aria-pressed="false">design</button>
       </div>
 
+      <div class="grid">
       <article class="project" data-tags="software">
         <header>
           <h3>AI Legacy Code Modernization</h3>
@@ -70,7 +72,7 @@
         </header>
         <p>A client pipeline that translates legacy Fortran routine by routine with an LLM, then checks that the new code behaves like the old.</p>
         <ol class="flow" aria-label="Pipeline steps">
-          <li>Fortran source</li><li>fparser2 parsing</li><li>LLM translation</li><li>compile and run both</li><li>tolerance check</li>
+          <li><span>Fortran source</span></li><li><span>fparser2 parsing</span></li><li><span>LLM translation</span></li><li><span>compile and run both</span></li><li><span>tolerance check</span></li>
         </ol>
         <details>
           <summary>details</summary>
@@ -89,7 +91,7 @@
         </header>
         <p>An instrumented force platform that detects side-to-side weight imbalance during squats, built to study my own leg length discrepancy.</p>
         <ol class="flow" aria-label="Signal path">
-          <li>BF120-3AA strain gauges</li><li>half-bridge</li><li>Pico 2W processing</li><li>normalized load %</li>
+          <li><span>BF120-3AA strain gauges</span></li><li><span>half-bridge</span></li><li><span>Pico 2W processing</span></li><li><span>normalized load %</span></li>
         </ol>
         <details>
           <summary>details</summary>
@@ -109,7 +111,7 @@
         </header>
         <p>An autonomous Raspberry Pi 4 robot that locates C8 and C6 sound sources and drives to them in sequence.</p>
         <ol class="flow" aria-label="Control path">
-          <li>C8 / C6 tone</li><li>analog signal chain</li><li>LM339 flash ADC</li><li>10-position scan</li><li>PID motor control</li>
+          <li><span>C8 / C6 tone</span></li><li><span>analog signal chain</span></li><li><span>LM339 flash ADC</span></li><li><span>10-position scan</span></li><li><span>PID motor control</span></li>
         </ol>
         <details>
           <summary>details</summary>
@@ -130,7 +132,7 @@
         </header>
         <p>A JavaFX app that combines two Pokémon JSON APIs to show how moves differ between the cards and the games.</p>
         <ol class="flow" aria-label="Data flow">
-          <li>primary API</li><li>build second request</li><li>secondary API</li><li>side-by-side view</li>
+          <li><span>primary API</span></li><li><span>build second request</span></li><li><span>secondary API</span></li><li><span>side-by-side view</span></li>
         </ol>
         <details>
           <summary>details</summary>
@@ -149,7 +151,7 @@
         </header>
         <p>Functional bike stem prototypes designed and manufactured around a specific user's needs.</p>
         <ol class="flow" aria-label="Design process">
-          <li>design research</li><li>Fusion 360 model</li><li>manufacture</li><li>user feedback</li><li>iterate</li>
+          <li><span>design research</span></li><li><span>Fusion 360 model</span></li><li><span>manufacture</span></li><li><span>user feedback</span></li><li><span>iterate</span></li>
         </ol>
         <details>
           <summary>details</summary>
@@ -160,10 +162,11 @@
         </details>
         <p class="tags">Fusion 360 · DFM · prototyping</p>
       </article>
+      </div>
     </section>
 
     <section id="experience">
-      <h2><span>$</span> git log --experience</h2>
+      <h2>Experience</h2>
       <ol class="log">
         <li>
           <h3>Cashier / Barista / Line Cook</h3>
@@ -192,7 +195,7 @@
     </section>
 
     <section id="skills">
-      <h2><span>$</span> which skills</h2>
+      <h2>Skills</h2>
       <div class="skills">
         <div>
           <h3>programming</h3>
@@ -210,7 +213,7 @@
     </section>
 
     <section id="contact">
-      <h2><span>$</span> ./contact.sh</h2>
+      <h2>Contact</h2>
       <p>Want to talk about a role or a project? Reach me here.</p>
       <div class="actions" id="contact-links">
         <a class="btn" data-contact="email" hidden>email</a>
@@ -224,6 +227,7 @@
 
   <footer>© <span id="year"></span> <span data-name>Your Name</span></footer>
 
+  <script src="ascii.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
