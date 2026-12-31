@@ -5,7 +5,7 @@ const ME = {
   linkedin: "https://www.linkedin.com/in/shen-d-110537278/", 
   github: "github.com/shendym", 
   gpa: "3.13", 
-  hasResume: false // set to true after uploading resume.pdf
+  hasResume: true
 };
 
 if (ME.name) {
