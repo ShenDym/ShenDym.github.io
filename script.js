@@ -27,6 +27,22 @@ document.querySelectorAll("[data-contact]").forEach(link => {
   document.getElementById("contact-empty").hidden = true;
 });
 
+// ASCII name, one word per line. The font has capital letters only.
+const ascii = document.getElementById("ascii");
+const words = (ME.name || "Your Name").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().split(/\s+/).filter(Boolean);
+words.forEach(word => {
+  const pre = document.createElement("pre");
+  pre.textContent = asciiWord(word).replace(/\s+$/, "");
+  ascii.append(pre);
+});
+// Shrink the lettering until the longest word fits the screen
+function fitName() {
+  const cols = Math.max(...[...ascii.children].flatMap(p => p.textContent.split("\n").map(l => l.length)));
+  ascii.style.fontSize = `${Math.min(15, ascii.clientWidth / (cols * 0.62))}px`;
+}
+fitName();
+addEventListener("resize", fitName);
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Placeholder shown until photo.jpg exists
