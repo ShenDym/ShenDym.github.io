@@ -1,10 +1,10 @@
 // Fill these in. Anything left empty stays hidden on the page.
 const ME = {
-  name: "Shen Dynes",
-  email: "dynes.shen@gmail.com",
-  linkedin: "https://www.linkedin.com/in/shen-d-110537278/",
-  github: "github.com/shendym",
-  gpa: "3.13",
+  name: "",        // e.g. "Jordan Smith"
+  email: "",       // e.g. "you@example.com" (this will be public)
+  linkedin: "",    // full URL
+  github: "",      // full URL
+  gpa: "",         // e.g. "3.5"
   hasResume: false // set to true after uploading resume.pdf
 };
 
